@@ -27,14 +27,31 @@ This skill creates a complete eye-protection reminder tool, fully themed around 
 
 ## Step 1: Get the image
 
-Ask the user to share their cartoon/character image if they haven't already. They can drag it into the chat or give you a file path.
+There are three ways the user can provide the image — handle each one:
 
-Confirm:
-- What is the character? (animal, robot, person, mascot?)
-- Do they have a preferred mood/vibe? (playful, calm, cosmic, nature, etc.)
-- Where is the image file? (you'll need the path for the HTML `<img>` src)
+**A) Image already in the conversation** (best UX — they dragged it in or attached it)
+Read the attached image directly. No path needed. Save it to a working directory (e.g. `~/Desktop/eye-break-[character]/`) so you can reference it in the HTML and installer.
+```bash
+mkdir -p ~/Desktop/eye-break-preview
+cp <attached-file-path> ~/Desktop/eye-break-preview/<filename>
+```
 
-If they give you a path like `/Users/alice/Downloads/cat.png`, use that path directly.
+**B) URL** (they paste a link from the web, WeChat, social media, etc.)
+Fetch the image with WebFetch, save it locally, then use that local path.
+```bash
+curl -L "https://..." -o ~/Desktop/eye-break-preview/character.jpg
+```
+Then use `~/Desktop/eye-break-preview/character.jpg` as the image path throughout.
+
+**C) Local file path** (they type or paste a path like `/Users/alice/Downloads/cat.png`)
+Use the path directly — no copying needed unless you want to bundle it.
+
+---
+
+**If no image yet**, ask for one with minimal friction:
+> "Drop your cartoon image into the chat, paste a link, or tell me the file path — any of those works!"
+
+Don't ask about character type or vibe upfront — read the image first, then derive the theme yourself in Step 2. Only ask if something is genuinely ambiguous after you've seen it.
 
 ---
 
