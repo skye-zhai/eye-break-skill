@@ -48,8 +48,12 @@ Use the path directly — no copying needed unless you want to bundle it.
 
 ---
 
-**If no image yet**, ask for one with minimal friction:
-> "Drop your cartoon image into the chat, paste a link, or tell me the file path — any of those works!"
+**If no image yet**, ask for one with minimal friction — and make it concrete:
+> "To get started, just tell me your image path, like:
+> `/Users/yourname/Desktop/cat.jpg`
+> 
+> On macOS: find your image in Finder → hold Option + right-click → 'Copy … as Pathname'
+> Or paste a URL if it's online."
 
 Don't ask about character type or vibe upfront — read the image first, then derive the theme yourself in Step 2. Only ask if something is genuinely ambiguous after you've seen it.
 
